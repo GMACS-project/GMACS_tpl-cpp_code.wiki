@@ -9,7 +9,7 @@
     - 4: Gamma     - parameters are the two gamma parameters [see dgamma]
   * Phase: Set equal to a negative number not to estimate
   * Relative: 0: absolute; 1 relative 
-  * Block: Block number for time-varying selectivity   
+  * Block: Block group number for time-variation   
   * Block_fn: 
     - 0: absolute values
     - 1: exponential

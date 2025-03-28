@@ -120,24 +120,39 @@ to be specified in the ctl file) are also given as sub-bullets (TODO: finish).
   * 1: constinuous F   (CONTINUOUS_F)
   * 2: ??              (EXPLOIT_F)
 
-#### Selectivity and retention function flags
-  * 0: Parametric selectivity    (SELEX_PARAMETRIC)
-  * 1: coefficients              (SELEX_COEFFICIENTS)
-  * 2: standaerd logistic        (SELEX_STANLOGISTIC)
-    - size-at-50% selected
-    - slope at 50% selected 
-  * 3: alternative logistic      (SELEX_5095LOGISTIC)
-    - size-at-50% selected
-    - size at 95% selected
-  * 4: double normal             (SELEX_DOUBLENORM)
-  * 5: uniform with value 1      (SELEX_UNIFORM1)
-  * 6: uniform with value 0      (SELEX_UNIFORM0)
-  * 7: 4-parameter double normal (SELEX_DOUBLENORM4)
-  * 8: declining logistic        (SELEX_DECLLOGISTIC)
-  * 9: cubic spline              (SELEX_CUBIC_SPLINE)
-  * 10: 1-paameter logistic      (SELEX_ONE_PAR_LOGISTIC)
+### Selectivity and retention function flags
+
+See code in include/selex.hpp for more details on specific functions.
+
+  * 0: Parametric selectivity    (SELEX_PARAMETRIC; gsm::ParameterPerClass)
+    - 1 ln-scale parameter per size class
+  * 1: coefficients              (SELEX_COEFFICIENTS; gsm::SelectivityCoefficients)
+    - 1 parameter per class (documentation says logit-scale, but code implies ln-scale)
+  * 2: standard logistic         (SELEX_STANLOGISTIC; gsm::LogisticCurve)
+    - ln-scale size-at-50% selected
+    - ln-scale slope at 50% selected 
+  * 3: alternative logistic      (SELEX_5095LOGISTIC; gsm::LogisticCurve95)
+    - ln-scale size-at-50% selected
+    - ln-scale size at 95% selected
+  * 4: 3-parameter double normal (SELEX_DOUBLENORM; gsm::DoubleNormal)
+     - ln-scale ascending limb width
+     - ln-scale size at full selection (50% cdf)
+     - ln-scale descending limb width
+  * 5: uniform with value 1      (SELEX_UNIFORM1; gsm::UniformCurve)
+  * 6: uniform with value 0      (SELEX_UNIFORM0; gsm::Uniform0Curve)
+  * 7: 4-parameter double normal (SELEX_DOUBLENORM4; gsm::DoubleNormal4)
+      - ln-scale ascending limb width
+      - ln-scale ascending limb size at full selection
+      - ln-scale descending limb width
+      - ln-scale descending limb size at full selection
+  * 8: declining logistic        (SELEX_DECLLOGISTIC; gsm::DeclineLogistic)
+    - ln-scale size-at-50% selected
+    - ln-scale slope at 50% selected 
+  * 9: cubic spline              (SELEX_CUBIC_SPLINE; gsm::SelectivitySpline)
+  * 10: 1-parameter logistic     (SELEX_ONE_PAR_LOGISTIC; gsm::LogisticCurveOne)
+    - ln-scale size at 50% selected (slope fixed at 1)
   * 11: pre-specified            (SELEX_PRESPECIFIED)
-  * 12: cubic spline w/ a floor  (SELEX_CUBIC_SPLINE_FLOOR)
-  * 13 stacked logistic          (SELEX_STACKED_LOGISTIC)
+  * 12: cubic spline w/ a floor  (SELEX_CUBIC_SPLINE_FLOOR; gsm::SelectivitySpline)
+  * 13 stacked logistic          (SELEX_STACKED_LOGISTIC; gsm::StackedLogistic)
 
 

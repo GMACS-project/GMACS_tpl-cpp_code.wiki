@@ -36,9 +36,10 @@ to be specified in the ctl file) are also given as sub-bullets (TODO: finish).
   
 #### Growth data type flags
   * 0: no growth data                  (NOGROWTH_DATA)
-  * 1: growth increment data           (GROWTHINC_DATA)
+  * 1: normally-distributed growth increment data (GROWTHINC_DATA_NORMAL)
   * 2: data for a growth class (??)    (GROWTHCLASS_DATA)
   * 3: values for a growth class (??)  (GROWTHCLASS_VALS)
+  * 4: gamma-distributed growth increment data (GROWTHINC_DATA_GAMMA)
 
 ## ctl file options and flags
 
@@ -76,27 +77,27 @@ to be specified in the ctl file) are also given as sub-bullets (TODO: finish).
 
 ### Growth transition types
 #### Options for the growth matrix
-  * 1: Pre-specified growth transition matrix (requires molt probability)
-  * 2: Pre-specified size transition matrix (molt probability is ignored)
-  * 3: Growth increment is gamma distributed (requires molt probability)
-  * 4: Post-molt size is gamma distributed (requires molt probability)
-  * 5: Von Bert.: kappa varies among individuals (requires molt probability)
-  * 6: Von Bert.: Linf varies among individuals (requires molt probability)
-  * 7: Von Bert.: kappa and Linf varies among individuals (requires molt probability)
-  * 8: Growth increment is normally distributed (requires molt probability)
+  * 1: Pre-specified growth transition matrix (requires molt probability)   (GROWTH_FIXEDGROWTHTRANS)
+  * 2: Pre-specified size transition matrix (molt probability is ignored)   (GROWTH_FIXEDSIZETRANS)
+  * 3: Growth increment is gamma distributed (requires molt probability)    (GROWTH_INCGAMMA)
+  * 4: Post-molt size is gamma distributed (requires molt probability)      (GROWTH_SIZEGAMMA)
+  * 5: Von Bert.: kappa varies among individuals (requires molt probability)          (GROWTH_VARYK)
+  * 6: Von Bert.: Linf varies among individuals (requires molt probability)           (GROWTH_VARYLINF)
+  * 7: Von Bert.: kappa and Linf varies among individuals (requires molt probability) (GROWTH_VARYKLINF)
+  * 8: Growth increment is normally distributed (requires molt probability)           (GROWTH_NORMAL)
 
 #### Options for the growth increment model matrix
-  * 1: Linear 
+  * 1: Linear                            (LINEAR_GROWTHMODEL)
     - intercept
     - slope
     - ln-scale gamma distribution scale parameter
-  * 2: Individual
-  * 3: Individual (Same as 2)
-  * 4: Power law for mean post-molt size 
+  * 2: Individual                        (INDIVIDUAL_GROWTHMODEL1)
+  * 3: Individual (Same as 2)            (INDIVIDUAL_GROWTHMODEL2)
+  * 4: Power law for mean post-molt size (PWRLAW_GROWTHMODEL)
     - ln-scale intercept
     - ln-scale slope
     - ln-scale gamma distribution scale parameter
-  * 5: Alternative power law for mean post-molt size. 
+  * 5: Alternative power law for mean post-molt size (PWRLAW_GROWTHMODELALT)
     - reference (small) pre-molt size (constant: must have phase < 0)
     - mean post-molt size at small reference pre-molt size
     - reference (large) pre-molt size (constant: must have phase < 0)

@@ -56,6 +56,7 @@ to be specified in the ctl file) are also given as sub-bullets (TODO: finish).
   * 2: freely-estimated parameters (FREEPARS)
   * 3: freely-estimated parameters (scaled) (FREEPARSSCALED)
   * 4: reference points (??) (REFPOINTS)
+  * 5: zero population (ZEROPOP)
 
 ### Allometry: Length-weight relationships
   * 1: functional relationship (LW_RELATIONSHIP)
@@ -117,8 +118,8 @@ to be specified in the ctl file) are also given as sub-bullets (TODO: finish).
   * 3: Individual    (FREE_PROB_MATURE)
 
 ### Fishing mortality type flags
-  * 0: inatantaneous F (INSTANT_F)
-  * 1: constinuous F   (CONTINUOUS_F)
+  * 0: instantaneous F (INSTANT_F)
+  * 1: continuous F   (CONTINUOUS_F)
   * 2: ??              (EXPLOIT_F)
 
 ### Selectivity and retention function flags
@@ -139,8 +140,8 @@ See code in include/selex.hpp for more details on specific functions.
      - ln-scale ascending limb width
      - ln-scale size at full selection (50% cdf)
      - ln-scale descending limb width
-  * 5: uniform with value 1      (SELEX_UNIFORM1; gsm::UniformCurve)
-  * 6: uniform with value 0      (SELEX_UNIFORM0; gsm::Uniform0Curve)
+  * 5: uniform with value 0      (SELEX_UNIFORM0; gsm::Uniform0Curve)
+  * 6: uniform with value 1      (SELEX_UNIFORM1; gsm::UniformCurve)
   * 7: 4-parameter double normal (SELEX_DOUBLENORM4; gsm::DoubleNormal4)
       - ln-scale ascending limb width
       - ln-scale ascending limb size at full selection
@@ -155,5 +156,8 @@ See code in include/selex.hpp for more details on specific functions.
   * 11: pre-specified            (SELEX_PRESPECIFIED)
   * 12: cubic spline w/ a floor  (SELEX_CUBIC_SPLINE_FLOOR; gsm::SelectivitySpline)
   * 13 stacked logistic          (SELEX_STACKED_LOGISTIC; gsm::StackedLogistic)
+  * 14 ascending normal          (SELEX_ASC_NORM; gsm::AscNormal)
+    - ln-scale ascending limb width
+    - ln-scale ascending limb size at full selection
 
 

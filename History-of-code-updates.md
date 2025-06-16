@@ -346,3 +346,6 @@ Changed description for selectivity sections of output ctl files. For other para
 2025-06-10 ** WTS. Added pre_capbio array and calc_predicted_capture_biomass function to facilitate export of predicted capture biomass by fishery in CreateOutput as Predicted_capture_biomass-at-size. Fixed inconsistency in how Z and Z2 were assigned as tempZ1 in calc_predicted_catch. Lots of reformatting. Added output to gmacs.rep1 for predicted fishery capture abundance and biomass (pre_capabd, pre_capbio) by year, fleet, sex, and size from (new function) calc_predicted_capture_abdbio. Updated version to 2.20.30.
 
 2025-06-10 ** WTS. Cosmetic changes (added some info).  
+
+2025-06-16 ** WTS. Revised calculation of `log_q_catch` in `calc_predicted_catch` slightly, added some error checks to help debug.
+                   Incremented version to 2.20.31. 
